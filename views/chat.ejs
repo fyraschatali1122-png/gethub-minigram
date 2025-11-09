@@ -1,0 +1,35 @@
+<h1>Chat (salon global)</h1>
+<ul id="messages">
+  <% messages.forEach(m => { %>
+    <li><strong>@<%= m.username %></strong>: <%= m.text %> <small><%= new Date(m.created_at).toLocaleTimeString('fr-FR') %></small></li>
+  <% }) %>
+</ul>
+<form id="chat-form">
+  <input id="msg" autocomplete="off" placeholder="Écris ton message..." />
+  <button>Envoyer</button>
+</form>
+<script src="/socket.io/socket.io.js"></script>
+<script>
+  const socket = io();
+  socket.emit('join', '<%= user.username %>');
+
+  const form = document.getElementById('chat-form');
+  const input = document.getElementById('msg');
+  const list = document.getElementById('messages');
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const text = input.value.trim();
+    if (!text) return;
+    socket.emit('message', { userId: <%= user.id %>, username: '<%= user.username %>', text });
+    input.value='';
+  });
+
+  socket.on('message', (m) => {
+    const li = document.createElement('li');
+    const t = new Date(m.created_at);
+    li.innerHTML = `<strong>@${m.username}</strong>: ${m.text} <small>${t.toLocaleTimeString('fr-FR')}</small>`;
+    list.appendChild(li);
+    list.scrollTop = list.scrollHeight;
+  });
+</script>

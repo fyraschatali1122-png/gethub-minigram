@@ -1,0 +1,7 @@
+node_modules/
+minigram.db
+uploads/*
+!uploads/.gitkeep
+.env
+.DS_Store
+Thumbs.db

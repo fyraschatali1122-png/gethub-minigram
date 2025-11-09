@@ -1,0 +1,35 @@
+<h1>Conversation avec <%= other ? '@' + other.username : '...' %></h1>
+<ul id="dm-messages">
+  <% messages.forEach(m => { %>
+    <li><strong>@<%= m.username %></strong>: <%= m.text %> <small><%= new Date(m.created_at).toLocaleString('fr-FR') %></small></li>
+  <% }) %>
+</ul>
+<form id="dm-form">
+  <input id="dm-input" autocomplete="off" placeholder="Écris un message privé..." />
+  <button>Envoyer</button>
+</form>
+<script src="/socket.io/socket.io.js"></script>
+<script>
+  const socket = io();
+  const conversationId = <%= conversationId %>;
+  const myUserId = <%= user.id %>;
+  socket.emit('join_room', conversationId);
+  const form = document.getElementById('dm-form');
+  const input = document.getElementById('dm-input');
+  const list = document.getElementById('dm-messages');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const text = input.value.trim();
+    if (!text) return;
+    socket.emit('dm_send', { conversationId, userId: myUserId, text });
+    input.value = '';
+  });
+  socket.on('dm_receive', (m) => {
+    if (m.conversationId !== conversationId) return;
+    const li = document.createElement('li');
+    const t = new Date(m.created_at);
+    li.innerHTML = `<strong>@${m.username}</strong>: ${m.text} <small>${t.toLocaleTimeString('fr-FR')}</small>`;
+    list.appendChild(li);
+    list.scrollTop = list.scrollHeight;
+  });
+</script>

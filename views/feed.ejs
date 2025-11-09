@@ -1,0 +1,19 @@
+<h1>Fil d'actualités</h1>
+<% if (!user) { %>
+  <p><a href="/login">Connecte-toi</a> pour publier et discuter.</p>
+<% } %>
+<div class="grid">
+  <% posts.forEach(p => { %>
+    <article class="card">
+      <header>@<%= p.username %> • <small><%= new Date(p.created_at).toLocaleString('fr-FR') %></small></header>
+      <img src="<%= p.image_path %>" alt="post" />
+      <% if (p.caption) { %><p><%= p.caption %></p><% } %>
+      <% if (user) { %>
+        <form method="post" action="/conversations/start" style="margin-top:8px;">
+          <input type="hidden" name="targetUserId" value="<%= p.user_id %>" />
+          <button>Message privé</button>
+        </form>
+      <% } %>
+    </article>
+  <% }) %>
+</div>

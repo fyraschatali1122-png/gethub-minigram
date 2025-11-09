@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MiniGram</title>
+  <link rel="stylesheet" href="/public/style.css" />
+</head>
+<body>
+  <nav>
+    <a href="/feed">MiniGram</a>
+    <div class="spacer"></div>
+    <% if (typeof user !== 'undefined' && user) { %>
+      <a href="/upload">Publier</a>
+      <a href="/chat">Chat</a>
+      <a href="/conversations">Conversations</a>
+      <form action="/logout" method="post" style="display:inline">
+        <button>Se déconnecter (<%= user.username %>)</button>
+      </form>
+    <% } else { %>
+      <a href="/login">Se connecter</a>
+      <a href="/register">Créer un compte</a>
+    <% } %>
+  </nav>
+  <main>
+    <%- body %>
+  </main>
+</body>
+</html>

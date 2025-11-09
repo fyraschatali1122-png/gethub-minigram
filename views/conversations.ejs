@@ -1,0 +1,12 @@
+<h1>Conversations privées</h1>
+<ul>
+  <% conversations.forEach(c => { %>
+    <li><a href="/conversations/<%= c.id %>">@<%= c.other_username %></a></li>
+  <% }) %>
+</ul>
+<h2>Démarrer une conversation</h2>
+<form method="post" action="/conversations/start">
+  <label>ID utilisateur (targetUserId)</label>
+  <input name="targetUserId" required />
+  <button>Démarrer</button>
+</form>
